@@ -11,6 +11,6 @@ pkgbase = tnaur
 	depends = pacman
 	depends = base-devel
 	source = tnaur.dart
-	sha256sums = SKIP
+	sha256sums = f5e4a5767f4d33d3bb3df96e31cc1c00753cab265ca1019c5143474953c67710
 
 pkgname = tnaur
