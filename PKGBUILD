@@ -10,7 +10,7 @@ depends=('git' 'pacman' 'base-devel')
 makedepends=('dart')
 options=('!strip' '!debug')
 source=("tnaur.dart")
-sha256sums=('SKIP')
+sha256sums=('f5e4a5767f4d33d3bb3df96e31cc1c00753cab265ca1019c5143474953c67710')
 
 build() {
     dart compile exe tnaur.dart -o tnaur
