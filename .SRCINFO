@@ -1,0 +1,16 @@
+pkgbase = tnaur
+	pkgdesc = Minimal single-file Dart AUR helper using git and makepkg
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/dev-saifan/tnaur
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = dart
+	depends = git
+	depends = pacman
+	depends = base-devel
+	source = tnaur.dart
+	sha256sums = SKIP
+
+pkgname = tnaur
