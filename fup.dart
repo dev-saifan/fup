@@ -3,14 +3,14 @@ import 'dart:io';
 String getCacheDir() {
   final xdg = Platform.environment['XDG_CACHE_HOME'];
   if (xdg != null && xdg.isNotEmpty) {
-    return '$xdg/tnaur';
+    return '$xdg/fup';
   }
   final home = Platform.environment['HOME'];
   if (home == null || home.isEmpty) {
-    stderr.writeln('tnaur: HOME environment variable not set.');
+    stderr.writeln('fup: HOME environment variable not set.');
     exit(1);
   }
-  return '$home/.cache/tnaur';
+  return '$home/.cache/fup';
 }
 
 Future<int> runInteractive(
@@ -55,7 +55,7 @@ Future<int> installAurPkg(String pkg) async {
   }
 
   if (gitExit != 0) {
-    stderr.writeln("tnaur: git operation failed for '$pkg'. Does it exist in AUR?");
+    stderr.writeln("fup: git operation failed for '$pkg'. Does it exist in AUR?");
     return 1;
   }
 
@@ -67,7 +67,7 @@ Future<int> installAurPkg(String pkg) async {
   );
 
   if (makepkgExit != 0) {
-    stderr.writeln("tnaur: makepkg failed for '$pkg'.");
+    stderr.writeln("fup: makepkg failed for '$pkg'.");
     return 1;
   }
 
@@ -144,14 +144,14 @@ Future<int> updateAurAll() async {
 
 void printUsage() {
   stdout.writeln('''
-tnaur - minimal git-based AUR helper & pacman wrapper (Dart)
+fup - minimal git-based AUR helper & pacman wrapper (Dart)
 Usage:
-  tnaur -S <pkg...>   Install package(s) from official repos or AUR
-  tnaur -Ss <query>   Search official repos via pacman -Ss
-  tnaur -Syu          Update official repos (pacman -Syu) and cached AUR packages
-  tnaur -R <pkg...>   Remove package(s) via pacman -Rns
-  tnaur <pacman args> Pass any other pacman flags straight to sudo pacman
-  tnaur -h            Show this help message''');
+  fup -S <pkg...>   Install package(s) from official repos or AUR
+  fup -Ss <query>   Search official repos via pacman -Ss
+  fup -Syu          Update official repos (pacman -Syu) and cached AUR packages
+  fup -R <pkg...>   Remove package(s) via pacman -Rns
+  fup <pacman args> Pass any other pacman flags straight to sudo pacman
+  fup -h            Show this help message''');
 }
 
 Future<void> main(List<String> args) async {
@@ -168,7 +168,7 @@ Future<void> main(List<String> args) async {
 
     case '-Ss':
       if (args.length < 2) {
-        stderr.writeln('tnaur: missing search query');
+        stderr.writeln('fup: missing search query');
         exit(1);
       }
       exit(await runInteractive('pacman', ['-Ss', ...args.sublist(1)]));
@@ -180,7 +180,7 @@ Future<void> main(List<String> args) async {
 
     case '-S':
       if (args.length < 2) {
-        stderr.writeln('tnaur: missing package name(s)');
+        stderr.writeln('fup: missing package name(s)');
         printUsage();
         exit(1);
       }
@@ -188,7 +188,7 @@ Future<void> main(List<String> args) async {
 
     case '-R':
       if (args.length < 2) {
-        stderr.writeln('tnaur: missing package name(s)');
+        stderr.writeln('fup: missing package name(s)');
         printUsage();
         exit(1);
       }
