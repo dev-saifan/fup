@@ -1,21 +1,20 @@
 # Maintainer: dev-saifan <saifanaliayyat@proton.me>
-pkgname=tnaur
+pkgname=fup
 pkgver=1.0.0
 pkgrel=1
 pkgdesc="Minimal single-file Dart AUR helper using git and makepkg"
 arch=('x86_64' 'aarch64')
-url="https://github.com/dev-saifan/tnaur"
+url="https://github.com/dev-saifan/fup"
 license=('Apache-2.0')
 depends=('git' 'pacman' 'base-devel')
 makedepends=('dart')
 options=('!strip' '!debug')
-source=("tnaur.dart")
-sha256sums=('f5e4a5767f4d33d3bb3df96e31cc1c00753cab265ca1019c5143474953c67710')
-
+source=("fup.dart")
+sha256sums=('8e87b963812f958edd4f4b7c625c267de1c40ce74557fc073ac54a1b3567bc67')
 build() {
-    dart compile exe tnaur.dart -o tnaur
+    dart compile exe fup.dart -o fup
 }
 
 package() {
-    install -Dm755 tnaur "$pkgdir/usr/bin/tnaur"
+    install -Dm755 fup "$pkgdir/usr/bin/fup"
 }
